@@ -2,6 +2,7 @@ import { Box } from "@mui/system";
 import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import "./App.css";
+import { getInitialLanguage } from "./i18n";
 import AppConfig, { loadAppConfig, saveAppConfig } from "./model/AppConfig";
 import { AppContext } from "./model/AppContext";
 import AppData from "./model/AppData";
@@ -22,7 +23,7 @@ import TopBar from "./view/TopBar";
 function App() {
   const [loaded, setLoaded] = useState(false);
   const [renderer, setRenderer] = useState((localStorage.getItem("renderer") || Renderers[1]) as RendererType);
-  const [lang, setLang] = useState(localStorage.getItem("lang") || "zh-cn");
+  const [lang, setLang] = useState(() => getInitialLanguage());
   const [activeChars, setActiveChars] = useState<ChatChar[]>([]);
   const [characters, setCharacters] = useState(new Map<string, Character>());
   const [stamps, setStamps] = useState<StampInfo[][]>([]);
